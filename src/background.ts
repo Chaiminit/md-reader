@@ -1,5 +1,8 @@
 import storage from '@/core/storage'
 import commands from '@/core/commands'
+import { setupAiStreamHandler, notifyActiveTabExplain } from '@/ai/ai-background'
+
+setupAiStreamHandler()
 
 chrome.runtime.onMessage.addListener(({ action, data }, sender, callback) => {
   messageHandler(action, data, sender, callback)
@@ -41,6 +44,10 @@ async function fetchData(url?: string) {
 
 // Chrome extension shortcuts
 chrome.commands.onCommand.addListener(action => {
+  if (action === 'explainSelection') {
+    notifyActiveTabExplain()
+    return
+  }
   commands[action]?.(messageHandler)
 })
 

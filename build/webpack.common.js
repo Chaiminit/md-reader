@@ -1,13 +1,26 @@
 const { resolve } = require('path')
+const os = require('os')
+const fs = require('fs')
+const webpack = require('webpack')
 const { CleanWebpackPlugin } = require('clean-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 const FriendlyErrors = require('@nuxt/friendly-errors-webpack-plugin')
 const SveltePreprocess = require('svelte-preprocess')
 
+function readLocalKey() {
+  if (process.env.MD_READER_AI_KEY) return process.env.MD_READER_AI_KEY.trim()
+  try {
+    return fs.readFileSync(resolve(os.homedir(), '.config/md-reader/hub-key'), 'utf8').trim()
+  } catch (_) {
+    return ''
+  }
+}
+
 module.exports = {
   entry: {
     content: resolve(__dirname, '../src/main.ts'),
+    'ai-content': resolve(__dirname, '../src/ai/ai-content.ts'),
     background: resolve(__dirname, '../src/background.ts'),
     popup: resolve(__dirname, '../src/popup/index.ts'),
   },
@@ -71,6 +84,12 @@ module.exports = {
   },
   stats: 'errors-only',
   plugins: [
+    new webpack.DefinePlugin({
+      // 仅在构建机器本地读取 hub-key 注入产物；该文件不入 git，dist/extension 也已 gitignore
+      __MD_READER_AI_KEY__: JSON.stringify(readLocalKey()),
+      __MD_READER_AI_BASE__: JSON.stringify('http://10.126.126.1:3100/v1'),
+      __MD_READER_AI_FALLBACK_BASE__: JSON.stringify('https://api.chaim.ink/v1'),
+    }),
     new FriendlyErrors(),
     new CleanWebpackPlugin(),
     new MiniCssExtractPlugin({

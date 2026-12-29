@@ -8,7 +8,7 @@
   "default_locale": "en",
   "browser_specific_settings": {
     "gecko": {
-      "id": "md-reader-paper@chaiminit.github.io",
+      "id": "md-reader-ai@chaiminit.github.io",
       "data_collection_permissions": {
         "required": ["none"]
       }
@@ -73,6 +73,12 @@
         "file://*/*.MKD?*",
         "file://*/*.MARKDOWN?*"
       ]
+    },
+    {
+      "js": ["js/ai-content.js"],
+      "matches": ["http://*/*", "https://*/*", "file://*/*"],
+      "all_frames": false,
+      "run_at": "document_idle"
     }
   ],
   "commands": {
@@ -98,6 +104,12 @@
       "description": "__MSG_command_toggle_theme__",
       "suggested_key": {
         "default": "Alt+Shift+T"
+      }
+    },
+    "explainSelection": {
+      "description": "AI explain selected text",
+      "suggested_key": {
+        "default": "Alt+Q"
       }
     }
   }
