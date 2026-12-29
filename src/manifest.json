@@ -6,6 +6,14 @@
   "manifest_version": 3,
   "description": "__MSG_ext_desc__",
   "default_locale": "en",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "md-reader-paper@chaiminit.github.io",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
   "icons": {
     "16": "images/logo-stroke.png",
     "32": "images/logo-stroke.png",
@@ -20,14 +28,13 @@
     }
   ],
   "background": {
-    "service_worker": "js/background.js"
+    "scripts": ["js/background.js"]
   },
   "action": {
     "default_title": "md-reader",
     "default_popup": "popup.html"
   },
-  "permissions": ["activeTab", "storage"],
-  "host_permissions": ["*://*/*"],
+  "permissions": ["storage"],
   "content_scripts": [
     {
       "js": ["js/content.js"],

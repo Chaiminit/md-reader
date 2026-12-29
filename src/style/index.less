@@ -5,8 +5,9 @@ body.md-reader {
   margin: 0;
   padding: 0;
   background: var(--color-bg);
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: 'Noto Sans', 'Source Sans 3', 'Liberation Sans', 'Noto Sans CJK SC',
+    'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui,
+    -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   // Automatic equation numbers for some environments.
@@ -113,6 +114,17 @@ body.md-reader {
           }
         }
         .theme(); // markdown theme
+        font-size: 17px;
+        line-height: 1.8;
+        letter-spacing: 0.3px;
+        code,
+        pre {
+          font-family: 'JetBrains Mono', 'Liberation Mono', 'DejaVu Sans Mono',
+            'Noto Sans Mono CJK SC', monospace;
+        }
+        code {
+          font-size: 0.88rem;
+        }
         // Wrapping only between words keeps table layout from collapsing a
         // column narrower than its longest word when the table-columns
         // plugin removes the minimum width.
