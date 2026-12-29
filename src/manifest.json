@@ -34,7 +34,7 @@
     "default_title": "md-reader",
     "default_popup": "popup.html"
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab", "file://*/*", "http://*/*", "https://*/*"],
   "content_scripts": [
     {
       "js": ["js/content.js"],
